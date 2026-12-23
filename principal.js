@@ -65,6 +65,7 @@
   $('abrirMenu').onclick = () => { clearTimeout(espera); $('continuar').hidden = false; verMenu(true, false); };
   $('continuar').onclick = () => { verMenu(false, false); refrescar(); };
   $('nuevo').onclick = () => { verMenu(false, false); nueva(); };
+  $('emblema').innerHTML = Object.keys(J.crearPartida(1, 3).jugadores[0].mano).map(r => `<span class="hex ${r}">${J.icono(r)}</span>`).join('');
   verMenu(true, false);
   nueva();
 })();
