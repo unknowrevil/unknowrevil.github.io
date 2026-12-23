@@ -1,0 +1,101 @@
+html,body{margin:0;height:100%;overflow:hidden;background:#21566b;font:15px 'Alegreya Sans',sans-serif;color:#f8e8c6}
+canvas{display:block;cursor:grab}
+h1,h2{font-family:Alegreya,Georgia,serif}h1{margin:0 0 8px;font-size:26px}h2{font-size:17px;margin:14px 0 6px}
+p{margin:8px 0 0}ul{list-style:none;margin:0;padding:0}
+header,aside,#aviso,#dialogo,#trato,#carta{position:fixed;background:repeating-linear-gradient(4deg,#5b381f 0 7px,#54331c 7px 13px,#613d23 13px 17px);border:3px solid #b4824a;border-radius:10px;box-shadow:inset 0 0 0 2px #38210f,0 8px 20px #0006}
+header{top:14px;left:14px;padding:12px 16px}header p{font-size:13px}
+aside{top:14px;right:14px;width:235px;max-height:calc(100% - 56px);overflow:auto;padding:4px 14px 12px}
+#aviso{top:14px;left:45%;transform:translateX(-50%);margin:0;padding:10px 20px;font:700 18px Alegreya,Georgia,serif;text-align:center}
+button{font:700 14px 'Alegreya Sans',sans-serif;padding:7px 13px;color:#3b2412;background:linear-gradient(#f6dca0,#d9a95c);border:0;border-bottom:3px solid #8c6030;border-radius:7px;cursor:pointer}
+button:hover:enabled{filter:brightness(1.1)}button:active:enabled{transform:translateY(2px)}
+button:disabled{opacity:.45;cursor:default}button.elegido{background:#fff3a8}
+#jugadores li{padding:6px 8px;border-radius:6px}.activo{background:#0004;box-shadow:inset 3px 0 #ffe58a}
+i{display:inline-block;width:12px;height:12px;margin-right:7px;border-radius:3px;border:1px solid #0008}
+small{display:block;font-size:12px;font-weight:400}#historial{font-size:13px;opacity:.85}#cartas li{margin-bottom:8px}
+#dados{font-size:34px;text-align:center}
+footer{position:fixed;bottom:12px;left:0;right:270px;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+footer>*{pointer-events:auto}#mano{display:flex;gap:8px}
+#mano li{width:62px;padding:6px 0;text-align:center;color:#3b2412;background:#f7e6bd;border:3px solid #b4824a;border-radius:8px;box-shadow:0 4px 8px #0006}
+#mano b{display:block;font-size:22px}#mano .vacia{opacity:.55}
+.icono{width:28px;height:28px}button .icono{width:15px;height:15px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+#dialogo,#trato,#carta{top:50%;left:50%;transform:translate(-50%,-50%);padding:16px 22px;text-align:center}
+#dialogo[hidden],#trato[hidden],#carta[hidden]{display:none}
+td{padding:3px 8px}#dialogo button,#trato button,#carta button{min-width:36px}
+header select{font:inherit;margin-right:6px}#barras{display:flex;align-items:flex-end;gap:3px;margin-top:8px}#barras[hidden]{display:none}
+#barras span{width:17px;text-align:center;font-size:11px}#barras em{display:block;background:#e8c583}
+
+/* Columna izquierda: título y construcción */
+#izq{position:fixed;top:14px;left:14px;width:250px;max-height:calc(100% - 28px);overflow:auto;display:flex;flex-direction:column;gap:12px}
+#izq header{position:static}
+#acciones{flex-direction:column}
+#acciones button{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;font-size:16px;box-shadow:0 4px 8px #0006}
+#acciones small{display:flex;gap:2px}#acciones .icono{width:19px;height:19px}
+/* Botones del turno, bajo el historial */
+#turno{flex-direction:column;margin-top:12px;position:sticky;bottom:0}
+#turno button{font-size:16px;padding:10px}
+/* Botones sólidos, sin transparencia */
+button:disabled{opacity:1;background:#a8957a;border-bottom-color:#6f5f49;color:#4a3b2a}
+button:disabled .icono{filter:grayscale(.7)}
+/* Recursos como baraja */
+footer{right:0;bottom:16px}
+#mano{gap:0}
+#mano li{width:74px;padding:12px 0 10px;margin-left:-8px;transform-origin:50% 160%;background:#f7e6bd;transition:translate .15s}
+#mano li:nth-child(1){margin-left:0;transform:rotate(-8deg)}#mano li:nth-child(2){transform:rotate(-4deg)}
+#mano li:nth-child(4){transform:rotate(4deg)}#mano li:nth-child(5){transform:rotate(8deg)}
+#mano li:hover{translate:0 -10px}
+#mano .icono{width:40px;height:40px}
+#mano .vacia{opacity:1;background:#cdbf9f}#mano .vacia .icono{filter:grayscale(.8)}
+/* Jugadores con menos texto */
+#jugadores small{display:flex;gap:10px;font-size:14px;margin-top:2px}
+.premio{color:#ffe58a;font-weight:700}
+
+/* Cartas más pequeñas y abajo */
+footer{bottom:4px}
+#mano li{width:60px;padding:6px 0 4px;font-size:13px;line-height:1.15}
+#mano b{font-size:17px}
+#mano .icono{width:34px;height:34px}
+#mano li:hover{translate:0 -6px}
+
+/* Total de los dados */
+#total{position:fixed;top:92px;left:50%;translate:-50% 0;min-width:90px;padding:0 18px;text-align:center;font:700 64px/1.3 Alegreya,Georgia,serif;color:#3b2412;background:#f7e6bd;border:4px solid #b4824a;border-radius:16px;box-shadow:0 8px 20px #0008;pointer-events:none;animation:salta .3s}
+#total[hidden]{display:none}
+@keyframes salta{from{scale:.4}70%{scale:1.15}}
+
+/* Menú principal y configuración */
+#menu{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:#0b1c2699}
+#menu[hidden],#menu [hidden]{display:none}
+.tarjeta{width:340px;max-height:92%;overflow:auto;padding:26px 30px;text-align:center;background:repeating-linear-gradient(4deg,#5b381f 0 7px,#54331c 7px 13px,#613d23 13px 17px);border:4px solid #b4824a;border-radius:16px;box-shadow:inset 0 0 0 2px #38210f,0 16px 40px #000a}
+.tarjeta h1{font-size:44px;margin-bottom:20px}.tarjeta h2{margin:0 0 14px}
+#principal,#config{display:flex;flex-direction:column;gap:12px}
+.tarjeta button{font-size:18px;padding:11px 16px}
+#config label{display:flex;justify-content:space-between;align-items:center;font-size:17px}
+#config select{font:inherit;padding:5px;width:160px}#config label button{width:160px;font-size:15px;padding:7px}
+body.enmenu #izq,body.enmenu aside,body.enmenu footer,body.enmenu #aviso,body.enmenu #total{display:none}
+#barra{display:flex;flex-wrap:wrap;gap:8px}
+#barra #barras{width:100%;margin:0;padding:8px 0;justify-content:center;background:#54331c;border:3px solid #b4824a;border-radius:10px}
+#barra #barras[hidden]{display:none}
+
+/* Tabla de jugadores e historial */
+aside{width:268px;padding:6px 10px 12px}
+#jugadores{width:100%;border-collapse:collapse;text-align:center;font-size:17px}
+#jugadores th svg{width:25px;height:25px}
+#jugadores td{padding:8px 3px;border-top:1px solid #b4824a66}
+#jugadores td:first-child{text-align:left;white-space:nowrap;font-size:15px}
+#jugadores i{margin-right:5px}
+#verHistorial{width:100%;margin-top:10px}
+#historial{margin-top:8px}#historial[hidden]{display:none}
+/* Baraja de desarrollo abajo a la izquierda */
+#baraja{position:fixed;left:14px;bottom:12px}
+#cartas{display:flex;align-items:flex-end}
+#cartas li{position:relative;width:88px;height:126px;margin:0 0 0 -14px;padding:8px 6px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;font-size:13px;line-height:1.1;color:#3b2412;background:#f7e6bd;border:4px solid #7b4fa8;border-radius:10px;box-shadow:0 4px 10px #0008;transition:translate .15s}
+#cartas li:first-child{margin-left:0}#cartas li:hover{translate:0 -12px;z-index:2}
+#cartas em{font-style:normal;font-size:30px}
+#cartas span{position:absolute;top:-9px;right:-7px;padding:0 6px;border-radius:9px;background:#d23a34;color:#fff;font-weight:700}
+#cartas button{padding:3px 10px;font-size:12px}
+#izq{max-height:calc(100% - 180px)}
+/* Botones del turno abajo a la derecha */
+#turno{position:fixed;right:14px;bottom:12px;width:190px;margin:0;gap:7px}
+#turno button{font-size:15px;padding:9px;box-shadow:0 4px 8px #0006}
+aside{max-height:calc(100% - 190px)}
+body.enmenu #baraja,body.enmenu #turno{display:none}

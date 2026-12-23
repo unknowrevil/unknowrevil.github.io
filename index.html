@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Isla Trueque</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&family=Alegreya+Sans:wght@400;700&display=swap"><link rel="stylesheet" href="estilos.css"></head>
+<body>
+<div id="izq"><div id="barra"><button id="abrirMenu">☰ Menú</button></div>
+<nav id="acciones"></nav></div>
+<div id="menu"><div class="tarjeta"><h1>Isla Trueque</h1>
+<div id="principal"><button id="continuar" hidden>Continuar partida</button><button id="solo">Jugar en solitario</button></div>
+<div id="config" hidden><h2>Configuración de partida</h2>
+<label>Rivales <select id="cuantos"><option value="3">2 bots</option><option value="4">3 bots</option></select></label>
+<label id="ambiente">Ambiente</label>
+<label>Efectos <button id="sonido">Sonido</button></label>
+<button id="nuevo">Empezar</button><button id="volver">Volver</button></div></div></div>
+<aside><div id="dados"></div><table id="jugadores"></table><button id="verHistorial">📜 Historial</button><ul id="historial" hidden></ul></aside>
+<div id="baraja"><ul id="cartas"></ul></div>
+<nav id="turno"></nav>
+<footer><ul id="mano"></ul></footer>
+<p id="aviso"></p>
+<section id="dialogo" hidden></section>
+<section id="trato" hidden></section>
+<section id="carta" hidden></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="config.js"></script>
+<script src="reglas/azar.js"></script>
+<script src="reglas/hexagonos.js"></script>
+<script src="reglas/tablero.js"></script>
+<script src="reglas/estado.js"></script>
+<script src="reglas/ordenes.js"></script>
+<script src="reglas/construccion.js"></script>
+<script src="reglas/preparacion.js"></script>
+<script src="reglas/produccion.js"></script>
+<script src="reglas/ladron.js"></script>
+<script src="reglas/comercio.js"></script>
+<script src="ia/comercio-bot.js"></script>
+<script src="reglas/cartas.js"></script>
+<script src="reglas/premios.js"></script>
+<script src="reglas/victoria.js"></script>
+<script src="ia/evaluar.js"></script>
+<script src="ia/cartas-bot.js"></script>
+<script src="ia/bot.js"></script>
+<script src="vista/piezas.js"></script>
+<script src="vista/seleccion.js"></script>
+<script src="interfaz/panel.js"></script>
+<script src="vista/materiales.js"></script>
+<script src="vista/terrenos.js"></script>
+<script src="vista/fichas.js"></script>
+<script src="vista/animaciones.js"></script>
+<script src="vista/escena.js"></script>
+<script src="interfaz/acciones.js"></script>
+<script src="interfaz/dialogos.js"></script>
+<script src="interfaz/comercio-ui.js"></script>
+<script src="interfaz/cartas-ui.js"></script>
+<script src="interfaz/iconos.js"></script>
+<script src="interfaz/sonido.js"></script>
+<script src="interfaz/toques.js"></script>
+<script src="principal.js"></script>
+</body></html>
