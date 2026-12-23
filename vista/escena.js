@@ -37,6 +37,7 @@ JUEGO.crearEscena = function () {
   addEventListener('resize', ajustar); ajustar();
   const giratorias = [], cuadro = [];
   render.setAnimationLoop(() => {
+    if (document.body.classList.contains('enmenu')) giro += 0.0015; // la isla gira en el menú
     camara.position.set(Math.sin(giro) * Math.cos(alto) * dist, Math.sin(alto) * dist, Math.cos(giro) * Math.cos(alto) * dist);
     camara.lookAt(0, 0, 0);
     giratorias.forEach(f => { f.rotation.y = Math.PI / 2 + giro; });
